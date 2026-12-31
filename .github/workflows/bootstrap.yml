@@ -1,0 +1,30 @@
+name: Bootstrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Clone verified v0.8.14 snapshot
+        run: |
+          git clone --branch feat/aap-ear-detection --depth 1 https://github.com/zhoufish2/AirPodsDesktop.git /tmp/src
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows' /tmp/src/ ./
+
+      - name: Commit and push seeded tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: seed codebase from verified v0.8.14 snapshot"
+          git push origin main
