@@ -1,6 +1,6 @@
 {
   "name": "airpods-desktop",
-  "version-string": "0.8.14",
+  "version-string": "1.0.0",
   "dependencies": [
     {
       "name": "cpr",

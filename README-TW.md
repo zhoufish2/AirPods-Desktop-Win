@@ -1,20 +1,20 @@
 <h1 align="center">
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop"><img src="/Source/Resource/Image/Icon.svg" alt="Icon" width="128"></a>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win"><img src="/Source/Resource/Image/Icon.svg" alt="Icon" width="128"></a>
     <br>
-    AirPodsDesktop
+    AirPods-Desktop-Win
 </h1>
 <p align="center">提升 AirPods 在 Windows 上的使用體驗</p>
 <p align="center">
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/actions/workflows/windows.yml">
-        <img src="https://github.com/SpriteOvO/AirPodsDesktop/actions/workflows/windows.yml/badge.svg"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/actions/workflows/windows.yml">
+        <img src="https://github.com/zhoufish2/AirPods-Desktop-Win/actions/workflows/windows.yml/badge.svg"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/releases">
-        <img src="https://img.shields.io/github/v/release/SpriteOvO/AirPodsDesktop?include_prereleases"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/releases">
+        <img src="https://img.shields.io/github/v/release/zhoufish2/AirPods-Desktop-Win?include_prereleases"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/releases">
-        <img src="https://img.shields.io/github/downloads/SpriteOvO/AirPodsDesktop/total.svg"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/releases">
+        <img src="https://img.shields.io/github/downloads/zhoufish2/AirPods-Desktop-Win/total.svg"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/compare">
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/compare">
         <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"/>
     </a>
     <a href="/LICENSE">
@@ -31,8 +31,9 @@
 
 ## ✨ 功能
 
-* 🔋 通知區域電池資訊。
-* 👂 自動入耳偵測與媒體播放控制。
+* 🔋 通知區域電池資訊與彈窗顯示。
+* 🔌 系統匣一鍵連線 / 斷開，即時狀態同步，並支援關機鎖定防開機搶藍牙。
+* 👂 自動入耳偵測與媒體播放控制（支援單耳/雙耳暫停模式、雙耳同時摘戴去重，可選 [MagicAAP](https://magicpods.app/magicaap/) L2CAP 耳檢解決 AirPods Pro 3 非廣播耳不刷新的問題，未裝驅動自動回退 BLE）。
 * 🚀 低延遲音訊模式。
 * 🌈 裝置彈出視窗動畫，以及淺色、深色或系統主題。
 
@@ -47,10 +48,10 @@ Windows 環境需求、建置命令與測試方式請參閱[建置說明](/Docs/
 
 ## 🤝 貢獻
 
-*AirPodsDesktop* 是一個開源項目，您可以透過以下方式貢獻：
+*AirPods-Desktop-Win* 是一個開源項目（GPL-3.0），基於 [SpriteOvO/AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop) 開發，您可以透過以下方式貢獻：
 
-* [開立問題](https://github.com/SpriteOvO/AirPodsDesktop/issues/new/choose) 以回報錯誤或建議新功能。
-* [提交 PR](https://github.com/SpriteOvO/AirPodsDesktop/compare) 以修正錯誤、改善文件或新增功能。
+* [開立問題](https://github.com/zhoufish2/AirPods-Desktop-Win/issues/new/choose) 以回報錯誤或建議新功能。
+* [提交 PR](https://github.com/zhoufish2/AirPods-Desktop-Win/compare) 以修正錯誤、改善文件或新增功能。
 * [翻譯成其它語言](/CONTRIBUTING.md#-translation-guide) 或 [改進現有的翻譯](/CONTRIBUTING.md#-translation-guide)。
 
 更新專案文件時，請保持 `README.md`、`README-CN.md` 與 `README-TW.md` 的章節順序、功能、命令、連結及致謝內容一致。
@@ -71,6 +72,8 @@ Windows 環境需求、建置命令與測試方式請參閱[建置說明](/Docs/
 
 ## 🍺 銘謝
 
+* [SpriteOvO/AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop)
+* [lyzbcy/AirPods-Windows](https://github.com/lyzbcy/AirPods-Windows)
 * [OpenPods](https://github.com/adolfintel/OpenPods)
 * [Discontinued Privacy: Personal Data Leaks in Apple Bluetooth-Low-Energy Continuity Protocols](https://hal.inria.fr/hal-02394619/document)
 * [MagicPods](https://magicpods.app/)

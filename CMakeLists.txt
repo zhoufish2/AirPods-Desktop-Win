@@ -26,10 +26,10 @@ if (POLICY CMP0177)
     cmake_policy(SET CMP0177 NEW)
 endif()
 
-set(APD_GITHUB_OWNER "SpriteOvO" CACHE STRING "GitHub repository owner used by the updater.")
+set(APD_GITHUB_OWNER "zhoufish2" CACHE STRING "GitHub repository owner used by the updater.")
 set(
     APD_GITHUB_REPOSITORY
-    "AirPodsDesktop"
+    "AirPods-Desktop-Win"
     CACHE STRING
     "GitHub repository name used by the updater."
 )
@@ -42,7 +42,7 @@ set(
 
 project(
     AirPodsDesktop
-    VERSION 0.8.14 # Don't forget to bump the version in `vcpkg.json` as well
+    VERSION 1.0.0 # Don't forget to bump the version in `vcpkg.json` as well
     LANGUAGES C CXX
     DESCRIPTION "AirPods desktop user experience enhancement program"
     HOMEPAGE_URL "https://github.com/${APD_GITHUB_OWNER}/${APD_GITHUB_REPOSITORY}"

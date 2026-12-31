@@ -1,20 +1,20 @@
 <h1 align="center">
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop"><img src="/Source/Resource/Image/Icon.svg" alt="Icon" width="128"></a>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win"><img src="/Source/Resource/Image/Icon.svg" alt="Icon" width="128"></a>
     <br>
-    AirPodsDesktop
+    AirPods-Desktop-Win
 </h1>
 <p align="center">Enhance your AirPods experience on Windows</p>
 <p align="center">
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/actions/workflows/windows.yml">
-        <img src="https://github.com/SpriteOvO/AirPodsDesktop/actions/workflows/windows.yml/badge.svg"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/actions/workflows/windows.yml">
+        <img src="https://github.com/zhoufish2/AirPods-Desktop-Win/actions/workflows/windows.yml/badge.svg"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/releases">
-        <img src="https://img.shields.io/github/v/release/SpriteOvO/AirPodsDesktop?include_prereleases"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/releases">
+        <img src="https://img.shields.io/github/v/release/zhoufish2/AirPods-Desktop-Win?include_prereleases"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/releases">
-        <img src="https://img.shields.io/github/downloads/SpriteOvO/AirPodsDesktop/total.svg"/>
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/releases">
+        <img src="https://img.shields.io/github/downloads/zhoufish2/AirPods-Desktop-Win/total.svg"/>
     </a>
-    <a href="https://github.com/SpriteOvO/AirPodsDesktop/compare">
+    <a href="https://github.com/zhoufish2/AirPods-Desktop-Win/compare">
         <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"/>
     </a>
     <a href="/LICENSE">
@@ -31,8 +31,9 @@
 
 ## ✨ Features
 
-* 🔋 Battery information in the notification area.
-* 👂 Automatic ear detection and media playback control.
+* 🔋 Battery information in the notification area and animated popup.
+* 🔌 One-click system tray connect / disconnect with live state sync and shutdown/boot anti-hijack lock.
+* 👂 Automatic ear detection and media playback control (single-ear or both-ears pause modes, dual-ear dedup, and optional [MagicAAP](https://magicpods.app/magicaap/) L2CAP ear detection for AirPods Pro 3 with automatic BLE fallback).
 * 🚀 Low audio latency mode.
 * 🌈 Animated device popups and light, dark, or system themes.
 
@@ -48,10 +49,10 @@ See the [Build Instructions](/Docs/Build.md) for Windows prerequisites, build co
 
 ## 🤝 Contribute
 
-*AirPodsDesktop* is an open source project, here are some ways you can contribute:
+*AirPods-Desktop-Win* is an open source project (GPL-3.0), based on [SpriteOvO/AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop). Here are some ways you can contribute:
 
-* [Open an issue](https://github.com/SpriteOvO/AirPodsDesktop/issues/new/choose) to report bugs or suggest new features.
-* [Submit a PR](https://github.com/SpriteOvO/AirPodsDesktop/compare) to fix bugs, improve documentation, or add features.
+* [Open an issue](https://github.com/zhoufish2/AirPods-Desktop-Win/issues/new/choose) to report bugs or suggest new features.
+* [Submit a PR](https://github.com/zhoufish2/AirPods-Desktop-Win/compare) to fix bugs, improve documentation, or add features.
 * [Translate to other languages](/CONTRIBUTING.md#-translation-guide) or [improve existing translations](/CONTRIBUTING.md#-translation-guide).
 
 Keep `README.md`, `README-CN.md`, and `README-TW.md` aligned in section order, features, commands, links, and credits when updating project documentation.
@@ -72,6 +73,8 @@ Keep `README.md`, `README-CN.md`, and `README-TW.md` aligned in section order, f
 
 ## 🍺 Credits
 
+* [SpriteOvO/AirPodsDesktop](https://github.com/SpriteOvO/AirPodsDesktop)
+* [lyzbcy/AirPods-Windows](https://github.com/lyzbcy/AirPods-Windows)
 * [OpenPods](https://github.com/adolfintel/OpenPods)
 * [Discontinued Privacy: Personal Data Leaks in Apple Bluetooth-Low-Energy Continuity Protocols](https://hal.inria.fr/hal-02394619/document)
 * [MagicPods](https://magicpods.app/)
