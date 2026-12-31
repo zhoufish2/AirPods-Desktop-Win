@@ -95,6 +95,7 @@ private:
     // in reverse declaration order.
     std::shared_ptr<Core::QuickConnect::Backend> _quickConnectBackend;
     std::jthread _autoBindThread;
+    std::jthread _manualDisconnectPauseThread;
     std::unique_ptr<Core::QuickConnect::Controller> _quickConnect;
     std::unique_ptr<Core::GlobalMedia::PlaybackMonitor> _playbackMonitor;
     std::unique_ptr<Gui::TrayIcon> _trayIcon;
@@ -109,6 +110,7 @@ private:
     void HandleSystemPowerDown(void *nativeHwnd = nullptr);
     void HandleSystemPowerResume();
     void TryAutoBindAirPodsFromQuickConnect(const QString &deviceId);
+    void PauseMediaForManualDisconnect();
 
     std::chrono::steady_clock::time_point _lastPowerDownGuardTime{};
     std::chrono::steady_clock::time_point _lastPowerResumeTime{};

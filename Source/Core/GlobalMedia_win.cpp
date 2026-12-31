@@ -581,6 +581,16 @@ void Controller::Play()
 
 void Controller::Pause()
 {
+    PauseInternal(true);
+}
+
+void Controller::PauseWithoutResume()
+{
+    PauseInternal(false);
+}
+
+void Controller::PauseInternal(bool rememberForResume)
+{
     std::lock_guard<std::mutex> lock{_mutex};
 
     const auto now = std::chrono::steady_clock::now();
@@ -589,6 +599,10 @@ void Controller::Pause()
         (now - _lastPauseTime) < std::chrono::milliseconds{1500})
     {
         LOG(Trace, L"Ignoring duplicate pause within cooldown window.");
+        if (!rememberForResume) {
+            _pausedPrograms.clear();
+            _lastPauseTime = {};
+        }
         return;
     }
 
@@ -596,8 +610,14 @@ void Controller::Pause()
     auto smtc = std::make_unique<Details::UniversalSystemSession>();
     if (smtc->IsAvailable() && smtc->Pause()) {
         LOG(Trace, L"Media paused. Program name: {}", smtc->GetProgramName());
-        _pausedPrograms.emplace_back(std::move(smtc));
-        _lastPauseTime = now;
+        if (rememberForResume) {
+            _pausedPrograms.emplace_back(std::move(smtc));
+            _lastPauseTime = now;
+        }
+        else {
+            _pausedPrograms.clear();
+            _lastPauseTime = {};
+        }
         return;
     }
 
@@ -605,6 +625,10 @@ void Controller::Pause()
     // Play/Pause toggle keys (which can resume paused media while audio meter peaks decay).
     if (!_pausedPrograms.empty()) {
         LOG(Trace, L"Media already paused; skipping legacy toggle fallback.");
+        if (!rememberForResume) {
+            _pausedPrograms.clear();
+            _lastPauseTime = {};
+        }
         return;
     }
 
@@ -617,10 +641,17 @@ void Controller::Pause()
             }
             else {
                 LOG(Trace, L"Media paused. Program name: {}", program->GetProgramName());
-                _pausedPrograms.emplace_back(std::move(program));
-                _lastPauseTime = now;
+                if (rememberForResume) {
+                    _pausedPrograms.emplace_back(std::move(program));
+                    _lastPauseTime = now;
+                }
             }
         }
+    }
+
+    if (!rememberForResume) {
+        _pausedPrograms.clear();
+        _lastPauseTime = {};
     }
 }
 } // namespace Core::GlobalMedia

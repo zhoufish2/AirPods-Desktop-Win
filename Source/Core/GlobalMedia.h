@@ -33,4 +33,9 @@ inline void Pause()
 {
     Controller::GetInstance().Pause();
 }
+
+inline void PauseWithoutResume()
+{
+    Controller::GetInstance().PauseWithoutResume();
+}
 } // namespace Core::GlobalMedia

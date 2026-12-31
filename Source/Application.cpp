@@ -65,6 +65,10 @@ Gui::Theme::Mode ToThemeMode(Core::Settings::AppearanceMode mode)
 
 ApdApplication::~ApdApplication()
 {
+    _manualDisconnectPauseThread.request_stop();
+    if (_manualDisconnectPauseThread.joinable()) {
+        _manualDisconnectPauseThread.join();
+    }
     _autoBindThread.request_stop();
     if (_autoBindThread.joinable()) {
         _autoBindThread.join();
@@ -302,6 +306,7 @@ void ApdApplication::ConnectAirPodsManager()
     connect(
         _quickConnect.get(), &Core::QuickConnect::Controller::ManualDisconnectRequested, this,
         [this, manager, mainWindow] {
+            PauseMediaForManualDisconnect();
             manager->OnManualDisconnectRequested();
             mainWindow->Disconnect();
             _taskbarStatus->Disconnect();
@@ -644,6 +649,22 @@ void ApdApplication::OnTrayQuickConnectDeviceChanged(const QString &deviceId)
     QMetaObject::invokeMethod(
         this, [this, deviceId] { TryAutoBindAirPodsFromQuickConnect(deviceId); },
         Qt::QueuedConnection);
+}
+
+void ApdApplication::PauseMediaForManualDisconnect()
+{
+    if (_manualDisconnectPauseThread.joinable()) {
+        _manualDisconnectPauseThread.join();
+    }
+
+    // Run off the GUI STA thread so WinRT SMTC .get() calls never block or deadlock.
+    _manualDisconnectPauseThread = std::jthread{[] {
+#if defined APD_OS_WIN
+        Core::OS::Windows::Winrt::Initialize();
+#endif
+        LOG(Info, "Manual disconnect requested: pausing active media.");
+        Core::GlobalMedia::PauseWithoutResume();
+    }};
 }
 
 void ApdApplication::TryAutoBindAirPodsFromQuickConnect(const QString &deviceId)

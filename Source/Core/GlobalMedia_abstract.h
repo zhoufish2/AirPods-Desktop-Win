@@ -30,5 +30,9 @@ public:
 
     virtual void Play() = 0;
     virtual void Pause() = 0;
+    virtual void PauseWithoutResume()
+    {
+        Pause();
+    }
 };
 } // namespace Core::GlobalMedia::Details

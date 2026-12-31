@@ -77,8 +77,11 @@ protected:
 public:
     void Play() override;
     void Pause() override;
+    void PauseWithoutResume() override;
 
 private:
+    void PauseInternal(bool rememberForResume);
+
     std::mutex _mutex;
     std::vector<std::unique_ptr<Details::MediaProgramAbstract>> _pausedPrograms;
     std::chrono::steady_clock::time_point _lastPauseTime{};
